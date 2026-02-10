@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/rims
+    username: rims
+    password: rims
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    issuer: rims
+    accessTokenMinutes: 30
+    refreshTokenDays: 14
+    # CHANGE THIS in real environments (>=64 chars). For dev only.
+    secret: "CHANGE_ME_TO_A_LONG_RANDOM_SECRET_64_CHARS_MINIMUM_CHANGE_ME_1234567890"

@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: rims-postgres
+    environment:
+      POSTGRES_DB: rims
+      POSTGRES_USER: rims
+      POSTGRES_PASSWORD: rims
+    ports:
+      - "5433:5432"
+    volumes:
+      - rims_pg:/var/lib/postgresql/data
+volumes:
+  rims_pg:
